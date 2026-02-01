@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Jurusan</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --primary-light: #87CEEB;
+            --secondary: #6C63FF;
+            --success: #2ecc71;
+            --info: #3498db;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --dark: #2C3E50;
+            --light: #F0F8FF;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #eef2f7;
+        }
+        
+        * { box-sizing: border-box; }
+
+        html, body {
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            font-family: 'Figtree', 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+        
+        /* Unified Flex Layout */
+        .app-wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar Architecture */
+        .sidebar {
+            width: 280px;
+            height: 100%;
+            background: #ffffff;
+            color: var(--dark);
+            border-right: 1px solid #eef2f7;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: all 0.3s ease-in-out;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .sidebar-menu {
+            padding: 10px 15px;
+            flex-grow: 1;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 20px 15px;
+            border-top: 1px solid #f8f9fa;
+        }
+        
+        .menu-item {
+            padding: 12px 18px;
+            color: #7f8c8d;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .menu-item:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+        
+        .menu-item.active {
+            background: var(--primary);
+            color: #fff !important;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+        }
+        
+        .menu-icon {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            min-width: 0;
+            height: 100%;
+            overflow-y: auto;
+            padding: 30px;
+            background-color: #f4f7f6;
+            position: relative;
+        }
+        
+        .top-navbar {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .btn-primary-custom {
+            background: var(--gradient-blue, linear-gradient(135deg, #87CEEB 0%, #4A90E2 100%));
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+        }
+    </style>
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    </head>
+<body>
+    
+    <div class="app-wrapper">
+        <div class="sidebar">
+    <!-- Pinned Logo Area (Horizontal Layout) -->
+    <div class="sidebar-logo">
+        <div class="flex-shrink-0">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 55px; height: 55px;">
+                    <i class="bi bi-cloud-arrow-up fs-3 text-primary"></i>
+                </div>
+                    </div>
+        <div class="overflow-hidden">
+            <h5 class="fw-bold mb-0" style="color: #4361ee; font-size: 1rem; line-height: 1.2;">
+                SPMB Online</h5>
+            <p class="small text-muted mb-0 fw-medium" style="font-size: 0.7rem; letter-spacing: 0.3px;">Panel
+                Administrator</p>
+        </div>
+    </div>
+
+    <!-- Scrollable Menu Area -->
+    <div class="sidebar-menu">
+        <a href="http://localhost/admin/dashboard"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-speedometer2 menu-icon"></i>
+                <span class="menu-title">Dashboard</span>
+            </div>
+        </a>
+
+        <div class="px-3 py-2 text-uppercase small fw-bold text-muted mt-3">Manajemen Data</div>
+
+        <a href="http://localhost/admin/akun-siswa"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-people-fill menu-icon"></i>
+                <span class="menu-title">Kelola Akun Siswa</span>
+            </div>
+        </a>
+
+        <a href="http://localhost/admin/siswa"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-person-lines-fill menu-icon"></i>
+                <span class="menu-title">Data Siswa</span>
+            </div>
+        </a>
+
+        <a href="http://localhost/admin/pendaftaran"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-file-text menu-icon"></i>
+                <span class="menu-title">Pendaftaran</span>
+            </div>
+        </a>
+
+        <a href="http://localhost/admin/jurusan"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-building menu-icon"></i>
+                <span class="menu-title">Jurusan</span>
+            </div>
+        </a>
+
+        <a href="http://localhost/admin/panitia"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-person-badge menu-icon"></i>
+                <span class="menu-title">Data Panitia</span>
+            </div>
+        </a>
+
+
+
+        <div class="px-3 py-2 text-uppercase small fw-bold text-muted mt-3">Pengaturan Sistem</div>
+
+        <a href="http://localhost/admin/pengaturan"
+            class="menu-item ">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-sliders menu-icon"></i>
+                <span class="menu-title">Pengaturan</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Pinned Footer Area (Logout) -->
+    <div class="sidebar-footer">
+        <div class="small fw-800 text-muted text-uppercase mb-3 ps-2" style="letter-spacing: 1px; font-size: 0.65rem;">Sesi Akun</div>
+        <form method="POST" action="http://localhost/logout" id="logout-form">
+            <input type="hidden" name="_token" value="" autocomplete="off">            <button type="button" onclick="confirmLogout(event)"
+                class="menu-item text-danger border-0 w-100 text-start m-0 d-flex align-items-center gap-3"
+                style="background: rgba(231, 76, 60, 0.05); padding: 12px 18px; border-radius: 12px; transition: all 0.3s ease;">
+                <div class="bg-danger bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                    <i class="bi bi-box-arrow-right fs-5"></i>
+                </div>
+                <span class="fw-bold" style="font-size: 0.9rem;">Keluar Sistem</span>
+            </button>
+        </form>
+    </div>
+</div>
+        
+        <main class="main-content" id="mainContent">
+            <!-- Top Navbar -->
+<div class="top-navbar">
+    <div class="d-flex justify-content-between align-items-center">
+        
+        <div class="d-flex align-items-center">
+            <button class="btn btn-primary-custom d-lg-none me-3 burger-btn" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+            <!-- Desktop Toggle -->
+            <button class="btn btn-light shadow-sm d-none d-lg-block me-3 link-dark" id="sidebarToggle" type="button">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <!-- Search Bar -->
+            <div class="search-bar d-none d-md-block">
+                <div class="input-group" style="min-width: 400px;">
+                    <input type="text" class="form-control search-input" placeholder="Cari data siswa, pendaftaran...">
+                    <button class="btn btn-link text-primary" type="button" style="text-decoration:none">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Profile & Notifications -->
+        <div class="d-flex align-items-center gap-3">
+            <!-- User Profile -->
+            <div class="dropdown">
+                <button class="btn btn-light d-flex align-items-center gap-2 p-1 pe-3 rounded-pill bg-white border-0 shadow-sm" type="button" data-bs-toggle="dropdown">
+                    <div class="user-avatar rounded-circle overflow-hidden bg-light d-flex align-items-center justify-content-center border" style="width: 38px; height: 38px;">
+                                                <i class="bi bi-person-fill text-secondary" style="font-size: 1.2rem;"></i>
+                                            </div>
+                    <div class="user-info text-start d-none d-md-block">
+                        <h6 style="font-size: 0.9rem; margin-bottom: 0;"></h6>
+                        <small style="font-size: 0.75rem;" class="text-muted">Administrator</small>
+                    </div>
+                    <i class="bi bi-chevron-down d-none d-md-block ms-1 text-muted small"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 200px;">
+                    <li>
+                        <a class="dropdown-item" href="http://localhost/admin/profil">
+                            <i class="bi bi-person me-2"></i>Profil Saya
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="http://localhost/admin/pengaturan">
+                            <i class="bi bi-gear me-2"></i>Pengaturan
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="POST" action="http://localhost/logout" id="logout-form-nav-admin">
+                            <input type="hidden" name="_token" value="" autocomplete="off">                            <button type="button" onclick="confirmLogout(event)" class="dropdown-item text-danger w-100 text-start">
+                                <i class="bi bi-box-arrow-right me-2"></i>Keluar
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+            
+            <div class="page-content">
+                
+                                
+                <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold text-primary">Data Jurusan & Kuota</h5>
+        <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalTambah">
+            <i class="bi bi-plus-lg me-2"></i>Tambah Jurusan
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive" id="table-jurusan-container">
+            <table class="table table-hover align-middle custom-table" id="table-jurusan">
+                <thead class="bg-light">
+                    <tr>
+                        <th width="15%">Kode Prodi</th>
+                         <th width="15%">Nama Prodi</th>
+                         <th width="15%">Kelas</th>
+                         <th width="15%">Kuota</th>
+                         <th width="15%">Aksi</th>
+                     </tr>
+                 </thead>
+                 <tbody>
+                                          <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">111</span></td>
+                         <td><span class="fw-bold text-dark">DKV</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 1 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 9 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView111" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas111" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit111" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-111" action="http://localhost/admin/jurusan/111" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-111')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView111" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">DKV</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">111</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">9 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit111" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/111" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="DKV" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="9" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas111" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - DKV
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/111/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td>
+                                                        <input type="text" value="X DKV 1" class="form-control form-control-sm border-0 bg-transparent fw-bold" readonly id="input-kelas-1">
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" value="30" class="form-control form-control-sm border-0 bg-transparent" readonly id="input-kapasitas-1">
+                                                    </td>
+                                                    <td>
+                                                                                                                <div class="d-flex align-items-center gap-2">
+                                                            <div class="progress flex-grow-1" style="height: 6px;">
+                                                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                                            </div>
+                                                            <small class="fw-bold">0/30</small>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="d-flex gap-1" id="action-view-1">
+                                                            <button type="button" class="btn btn-sm btn-link text-warning p-0" onclick="editKelas('1')"><i class="bi bi-pencil-fill"></i></button>
+                                                            <form action="http://localhost/admin/kelas/1" method="POST">
+                                                                <input type="hidden" name="_token" value="" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                                                <button type="submit" class="btn btn-sm btn-link text-danger p-0" onclick="return confirm('Hapus kelas X DKV 1?')"><i class="bi bi-trash-fill"></i></button>
+                                                            </form>
+                                                        </div>
+                                                        <div class="d-none gap-1" id="action-edit-1">
+                                                            <form action="http://localhost/admin/kelas/1" method="POST" class="d-flex gap-1">
+                                                                <input type="hidden" name="_token" value="" autocomplete="off"> <input type="hidden" name="_method" value="PUT">                                                                <input type="hidden" name="nama_kelas" id="hidden-nama-1">
+                                                                <input type="hidden" name="kapasitas" id="hidden-kapasitas-1">
+                                                                <button type="button" class="btn btn-sm btn-success p-1" onclick="saveKelas('1')"><i class="bi bi-check-lg"></i></button>
+                                                                <button type="button" class="btn btn-sm btn-secondary p-1" onclick="cancelEditKelas('1')"><i class="bi bi-x-lg"></i></button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                         <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">222</span></td>
+                         <td><span class="fw-bold text-dark">TKR</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 0 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 70 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView222" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas222" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit222" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-222" action="http://localhost/admin/jurusan/222" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-222')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView222" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">TKR</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">222</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">70 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit222" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/222" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="TKR" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="70" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas222" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - TKR
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/222/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td colspan="4" class="text-center py-3 text-muted small">Belum ada kelas yang terdaftar</td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                         <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">333</span></td>
+                         <td><span class="fw-bold text-dark">TSM</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 0 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 12 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView333" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas333" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit333" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-333" action="http://localhost/admin/jurusan/333" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-333')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView333" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">TSM</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">333</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">12 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit333" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/333" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="TSM" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="12" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas333" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - TSM
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/333/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td colspan="4" class="text-center py-3 text-muted small">Belum ada kelas yang terdaftar</td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                         <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">444</span></td>
+                         <td><span class="fw-bold text-dark">RPL</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 0 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 21 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView444" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas444" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit444" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-444" action="http://localhost/admin/jurusan/444" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-444')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView444" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">RPL</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">444</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">21 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit444" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/444" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="RPL" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="21" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas444" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - RPL
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/444/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td colspan="4" class="text-center py-3 text-muted small">Belum ada kelas yang terdaftar</td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                         <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">555</span></td>
+                         <td><span class="fw-bold text-dark">TKJ</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 0 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 13 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView555" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas555" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit555" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-555" action="http://localhost/admin/jurusan/555" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-555')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView555" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">TKJ</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">555</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">13 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit555" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/555" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="TKJ" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="13" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas555" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - TKJ
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/555/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td colspan="4" class="text-center py-3 text-muted small">Belum ada kelas yang terdaftar</td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                         <tr>
+                         <td><span class="badge bg-light text-dark border shadow-sm">666</span></td>
+                         <td><span class="fw-bold text-dark">MP</span></td>
+                         <td>
+                             <span class="badge bg-soft-primary px-3 py-2 rounded-pill shadow-sm text-primary border border-primary border-opacity-25">
+                                 <i class="bi bi-door-open me-1"></i> 0 Kelas
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge rounded-pill px-3 py-2 shadow-sm text-white" style="background-color: #0d47a1;">
+                                 4 Siswa
+                             </span>
+                         </td>
+                         <td>
+                             <div class="d-flex gap-1">
+                                 <button type="button" class="btn btn-sm btn-info text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalView666" title="Lihat Detail">
+                                     <i class="bi bi-eye"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-dark text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalKelas666" title="Kelola Kelas">
+                                     <i class="bi bi-door-open-fill"></i>
+                                 </button>
+                                 <button type="button" class="btn btn-sm btn-warning text-white rounded-3 shadow-sm" 
+                                     data-bs-toggle="modal" 
+                                     data-bs-target="#modalEdit666" title="Edit Data">
+                                     <i class="bi bi-pencil-square"></i>
+                                 </button>
+                                 <form id="delete-form-666" action="http://localhost/admin/jurusan/666" method="POST" class="d-inline">
+                                     <input type="hidden" name="_token" value="" autocomplete="off">                                     <input type="hidden" name="_method" value="DELETE">                                     <button type="button" class="btn btn-sm btn-danger rounded-3 shadow-sm" title="Hapus" onclick="confirmDelete('delete-form-666')"><i class="bi bi-trash"></i></button>
+                                 </form>
+                             </div>
+                         </td>
+                    </tr>
+
+                    <!-- Modal View (Premium Modernized) -->
+                    <div class="modal fade" id="modalView666" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-building text-primary fs-5"></i>
+                                        </div>
+                                        Detail Jurusan
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4 text-center">
+                                    <div class="mb-4">
+                                        <div class="avatar-lg bg-light-primary rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 80px; height: 80px; background-color: rgba(67, 97, 238, 0.1);">
+                                            <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                                        </div>
+                                        <h4 class="fw-bold text-dark mb-1">MP</h4>
+                                        <span class="badge bg-primary px-4 py-2 rounded-pill shadow-sm">666</span>
+                                    </div>
+                                    
+                                    <div class="row g-3 text-start">
+                                        <div class="col-12">
+                                            <div class="p-4 bg-light rounded-4 border-start border-4 border-primary">
+                                                <small class="text-muted d-block mb-1 fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">Kuota Tersedia</small>
+                                                <h3 class="mb-0 fw-bold text-primary">4 <span class="fs-6 text-muted fw-normal">Siswa</span></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 justify-content-center pb-4">
+                                    <button type="button" class="btn btn-soft-secondary px-5 rounded-pill fw-bold" data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit (Premium Modernized) -->
+                    <div class="modal fade" id="modalEdit666" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <form action="http://localhost/admin/jurusan/666" method="POST">
+                                    <input type="hidden" name="_token" value="" autocomplete="off">                                    <input type="hidden" name="_method" value="PUT">                                    <div class="modal-header bg-white border-bottom px-4 py-3">
+                                        <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                            <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                                                <i class="bi bi-pencil-square text-primary fs-5"></i>
+                                            </div>
+                                            Edit Data Jurusan
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" value="MP" required placeholder="Nama">
+                                                    <label class="text-primary fw-bold small">Nama Program Studi</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-floating border-bottom-focus">
+                                                    <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" value="4" required placeholder="Kuota">
+                                                    <label class="text-primary fw-bold small">Jumlah Kuota</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light border-top p-3 px-4">
+                                        <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold shadow-sm">Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Kelola Kelas -->
+                    <div class="modal fade" id="modalKelas666" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                <div class="modal-header bg-white border-bottom px-4 py-3">
+                                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                                        <div class="rounded-3 bg-dark bg-opacity-10 p-2 me-3">
+                                            <i class="bi bi-door-open text-dark fs-5"></i>
+                                        </div>
+                                        Manajemen Kelas - MP
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <!-- Form Tambah Kelas -->
+                                    <form action="http://localhost/admin/jurusan/666/kelas" method="POST" class="mb-4 p-3 bg-light rounded-4 border">
+                                        <input type="hidden" name="_token" value="" autocomplete="off">                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Nama Kelas (Contoh: X DKV 1)</label>
+                                                <input type="text" name="nama_kelas" class="form-control rounded-3" required placeholder="Input Nama Kelas...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-bold text-muted text-uppercase">Kapasitas</label>
+                                                <input type="number" name="kapasitas" class="form-control rounded-3" required placeholder="0">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="submit" class="btn btn-primary w-100 rounded-3">Tambah</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <!-- Daftar Kelas -->
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th>Nama Kelas</th>
+                                                    <th width="20%">Kapasitas</th>
+                                                    <th width="30%">Terisi / Sisa</th>
+                                                    <th width="15%">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                                                                <tr>
+                                                    <td colspan="4" class="text-center py-3 text-muted small">Belum ada kelas yang terdaftar</td>
+                                                </tr>
+                                                                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah (Premium Modernized) -->
+<div class="modal fade" id="modalTambah" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <form action="http://localhost/admin/jurusan" method="POST">
+                <input type="hidden" name="_token" value="" autocomplete="off">                <div class="modal-header bg-white border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center">
+                        <div class="rounded-3 bg-primary bg-opacity-10 p-2 me-3">
+                            <i class="bi bi-plus-lg text-primary fs-5"></i>
+                        </div>
+                        Tambah Jurusan Baru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="form-floating border-bottom-focus">
+                                <input type="text" name="kode_prodi" class="form-control border-0 bg-light border-bottom border-primary" required placeholder="Kode">
+                                <label class="text-primary fw-bold small">Kode Prodi (Contoh: TKJ, RPL)</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating border-bottom-focus">
+                                <input type="text" name="nama_prodi" class="form-control border-0 bg-light border-bottom border-primary" required placeholder="Nama">
+                                <label class="text-primary fw-bold small">Nama Lengkap Program Studi</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating border-bottom-focus">
+                                <input type="number" name="kuota" class="form-control border-0 bg-light border-bottom border-primary" required placeholder="Kuota">
+                                <label class="text-primary fw-bold small">Jumlah Kuota Calon Siswa</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top p-3 px-4">
+                    <button type="button" class="btn btn-soft-secondary px-4 rounded-pill fw-bold" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary px-5 rounded-pill fw-bold shadow-sm">Simpan Jurusan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+            </div>
+            
+            <footer class="mt-5 text-center text-muted small pb-4">
+                <p>&copy; 2026 PPDB Online. All rights reserved.</p>
+            </footer>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleBtn = document.getElementById('sidebarToggle');
+            const burgerBtn = document.querySelector('.burger-btn');
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                   sidebar.classList.toggle('collapsed');
+                });
+            }
+
+            if (burgerBtn) {
+                burgerBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('show');
+                });
+            }
+
+            // Alerts
+            const successMsg = document.getElementById('flash-success');
+            const errorMsg = document.getElementById('flash-error');
+
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+
+            if (successMsg) {
+                Toast.fire({
+                    icon: 'success',
+                    title: successMsg.getAttribute('data-message')
+                });
+            }
+
+            if (errorMsg) {
+                Toast.fire({
+                    icon: 'error',
+                    title: errorMsg.getAttribute('data-message')
+                });
+            }
+
+            // Global Logout Confirmation
+            window.confirmLogout = function(event) {
+                if (event) event.preventDefault();
+                const form = event ? event.target.closest('form') : document.getElementById('logout-form');
+                
+                Swal.fire({
+                    title: 'Keluar Sistem?',
+                    text: "Anda akan mengakhiri sesi pendaftaran ini.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4A90E2',
+                    cancelButtonColor: '#7F8C8D',
+                    confirmButtonText: 'Ya, Keluar!',
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true,
+                    borderRadius: '15px'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            };
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.3/css/dataTables.bootstrap5.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    function editKelas(id) {
+        $(`#input-kelas-${id}`).removeClass('border-0 bg-transparent').addClass('border bg-white p-1').removeAttr('readonly');
+        $(`#input-kapasitas-${id}`).removeClass('border-0 bg-transparent').addClass('border bg-white p-1').removeAttr('readonly');
+        $(`#action-view-${id}`).addClass('d-none');
+        $(`#action-edit-${id}`).removeClass('d-none').addClass('d-flex');
+    }
+
+    function cancelEditKelas(id) {
+        $(`#input-kelas-${id}`).addClass('border-0 bg-transparent').removeClass('border bg-white p-1').attr('readonly', true);
+        $(`#input-kapasitas-${id}`).addClass('border-0 bg-transparent').removeClass('border bg-white p-1').attr('readonly', true);
+        $(`#action-view-${id}`).removeClass('d-none');
+        $(`#action-edit-${id}`).addClass('d-none').removeClass('d-flex');
+    }
+
+    function saveKelas(id) {
+        const nama = $(`#input-kelas-${id}`).val();
+        const kapasitas = $(`#input-kapasitas-${id}`).val();
+        $(`#hidden-nama-${id}`).val(nama);
+        $(`#hidden-kapasitas-${id}`).val(kapasitas);
+        $(`#action-edit-${id} form`).submit();
+    }
+
+    function initJurusanTable() {
+         if ($.fn.DataTable.isDataTable('#table-jurusan')) {
+            $('#table-jurusan').DataTable().destroy();
+        }
+        $('#table-jurusan').DataTable({
+            "dom": "<'row mb-3'<'col-md-6'l><'col-md-6 d-flex align-items-center justify-content-end'f>>rtip",
+            "initComplete": function() {
+                var refreshBtn = $('<button class="btn-refresh-polos" title="Refresh Tabel"><i class="bi bi-arrow-clockwise"></i></button>');
+                $('.dataTables_filter').append(refreshBtn);
+
+                refreshBtn.on('click', function() {
+                    var btn = $(this);
+                    btn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+                    btn.prop('disabled', true);
+                    $('#table-jurusan-container').load(location.href + ' #table-jurusan-container > *', function() {
+                        initJurusanTable();
+                    });
+                });
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        initJurusanTable();
+    });
+</script>
+</body>
+</html>
